@@ -39,6 +39,44 @@ flowchart LR
   PackageBuild --> Dist["artifacts/*/dist"]
 ```
 
+## Despliegue en Vercel
+
+Instrucciones mínimas para desplegar la app park-pilot en Vercel desde este monorepo.
+
+Requisitos y recomendaciones
+- Usar pnpm: dejar pnpm-lock.yaml en la raíz para que Vercel use pnpm automáticamente.
+- Asegurarse de que la build de la app produce artifacts/park-pilot/dist (o ajustar distDir en vercel.json).
+- Mover assets estáticos necesarios a artifacts/park-pilot/public si usas attached_assets.
+
+Pasos (local, macOS)
+1. Instalar la CLI Vercel y hacer login:
+   - npm i -g vercel
+   - vercel login
+2. Desplegar desde la raíz del repo:
+   - vercel --prod
+   - Si se pregunta por el directorio del proyecto, seleccionar la raíz del repo. Vercel usará vercel.json para construir el paquete correcto.
+3. Opcional (build manual antes del deploy):
+   - pnpm --filter @workspace/park-pilot run build
+   - vercel --local-config vercel.json --prod
+
+Variables de entorno
+- Añadir en Project Settings → Environment Variables en Vercel según las necesite la app.
+
+Archivo sugerido vercel.json
+- Configura installCommand y build para usar artifacts/park-pilot como origen y dist como output.
+- Incluye rewrite para SPA (redirigir todas las rutas a index.html).
+
+Archivos añadidos
+- vercel.json
+- .vercelignore
+
+Comando útil en package.json (raíz)
+- "vercel:build": "pnpm --filter @workspace/park-pilot run build"
+
+Notas
+- Si la build de tu paquete sale a otra carpeta distinta de `dist`, actualiza `distDir` en vercel.json.
+- Si necesitas copiar attached_assets a public, indícamelo y lo hago en artifacts/park-pilot/public.
+
 ## Puntos de interés en el repositorio
 - Frontend ParkPilot y artefacto Replit: [artifacts/park-pilot/.replit-artifact/artifact.toml](artifacts/park-pilot/.replit-artifact/artifact.toml)
 - Requisitos del frontend (paquetes e imágenes): [artifacts/park-pilot/requirements.yaml](artifacts/park-pilot/requirements.yaml)
