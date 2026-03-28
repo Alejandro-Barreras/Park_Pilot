@@ -33,7 +33,7 @@ graph TD
 ```mermaid
 flowchart LR
   Dev[Desarrollador] -->|dev| ParkDev["pnpm --filter @workspace/park-pilot run dev"]
-  ParkDev --> Preview[Preview local (puerto configurado en .replit-artifact)]
+  ParkDev --> Preview["Preview local (puerto configurado en .replit-artifact)"]
   RootBuild["pnpm run build (root)"] --> Typecheck["tsc --build --emitDeclarationOnly"]
   RootBuild --> PackageBuild["esbuild / Vite / bundler por paquete"]
   PackageBuild --> Dist["artifacts/*/dist"]
