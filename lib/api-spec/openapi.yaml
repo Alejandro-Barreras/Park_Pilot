@@ -1,0 +1,221 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: ParkPilot API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: visitors
+    description: Visitor registration and management
+  - name: attractions
+    description: Park attractions
+  - name: routes
+    description: Route suggestions
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /visitors:
+    get:
+      operationId: getVisitors
+      tags: [visitors]
+      summary: Get all current visitors
+      responses:
+        "200":
+          description: List of visitors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Visitor"
+    post:
+      operationId: registerVisitor
+      tags: [visitors]
+      summary: Register a new visitor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterVisitorRequest"
+      responses:
+        "201":
+          description: Visitor registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Visitor"
+
+  /visitors/{id}:
+    delete:
+      operationId: removeVisitor
+      tags: [visitors]
+      summary: Remove a visitor (checkout)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Visitor removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Visitor"
+
+  /attractions:
+    get:
+      operationId: getAttractions
+      tags: [attractions]
+      summary: Get all park attractions
+      responses:
+        "200":
+          description: List of attractions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attraction"
+
+  /routes/suggest:
+    get:
+      operationId: getSuggestedRoute
+      tags: [routes]
+      summary: Get a suggested route based on current visitors
+      responses:
+        "200":
+          description: Suggested route for current group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuggestedRoute"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    RegisterVisitorRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        preferences:
+          type: array
+          items:
+            type: string
+      required:
+        - name
+        - age
+        - preferences
+
+    Visitor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        age:
+          type: integer
+        preferences:
+          type: array
+          items:
+            type: string
+        checkedInAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - age
+        - preferences
+        - checkedInAt
+
+    Attraction:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        minAge:
+          type: integer
+        thrillLevel:
+          type: string
+        durationMinutes:
+          type: integer
+        icon:
+          type: string
+      required:
+        - id
+        - name
+        - description
+        - category
+        - minAge
+        - thrillLevel
+        - durationMinutes
+        - icon
+
+    RouteStop:
+      type: object
+      properties:
+        order:
+          type: integer
+        attraction:
+          $ref: "#/components/schemas/Attraction"
+        reason:
+          type: string
+      required:
+        - order
+        - attraction
+        - reason
+
+    SuggestedRoute:
+      type: object
+      properties:
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteStop"
+        totalDurationMinutes:
+          type: integer
+        summary:
+          type: string
+        groupProfile:
+          type: string
+      required:
+        - stops
+        - totalDurationMinutes
+        - summary
+        - groupProfile

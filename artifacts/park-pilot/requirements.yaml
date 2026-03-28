@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "Smooth page transitions, scroll animations, and interactive hover states"
+  "react-hook-form": "Performant, flexible and extensible forms with easy-to-use validation"
+  "@hookform/resolvers": "Zod schema resolver for react-hook-form validation"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+  "date-fns": "For formatting check-in times gracefully"
+
+images:
+  - path: "artifacts/park-pilot/public/images/hero-bg.png"
+    description: "Futuristic dark mode amusement park at night, glowing neon yellow lights, cyberpunk aesthetic, deep navy blue sky, abstract and highly cinematic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/park-pilot/public/images/pattern-overlay.png"
+    description: "Subtle cyber grid, high tech HUD interface overlay pattern in dark navy and transparent yellow, minimalist"
+    aspect_ratio: "16:9"
+
+notes:
+  - "The API clients are pre-generated in @workspace/api-client-react. The frontend imports them directly."
+  - "All text is in Spanish as requested."
+  - "Design follows a dark futuristic theme: Navy (#1a1a2e) and Neon Yellow (#ffff00)."

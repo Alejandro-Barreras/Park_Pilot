@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park-Pilot | Tu Guía Inteligente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #1a1a2e;
+            --accent-yellow: #ffff00;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--accent-yellow);
+            transform: translateY(-5px);
+        }
+
+        .accent-text {
+            color: var(--accent-yellow);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-yellow);
+            color: var(--dark-bg);
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.4);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos de fondo del Hero con la nueva imagen */
+        .hero-bg {
+            background-image: linear-gradient(rgba(26, 26, 46, 0.75), rgba(26, 26, 46, 0.9)), 
+                              url('https://imgs.search.brave.com/HCD3Z3TnmEp5Uiwt_QUhVP4nPY_O4jRKcYVoiq6hWAo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9hbXVz/ZW1lbnQtcGFyay0x/NTMyODUxMy5qcGc');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,0,0.05) 0%, rgba(26,26,46,0) 70%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center bg-[#1a1a2e]/80 backdrop-blur-md">
+        <div class="text-2xl font-800 tracking-tighter italic">PARK<span class="accent-text">PILOT</span></div>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#inicio" class="hover:text-yellow-400 transition">Inicio</a>
+            <a href="#sobre" class="hover:text-yellow-400 transition">Producto</a>
+            <a href="#funcionalidades" class="hover:text-yellow-400 transition">Funciones</a>
+        </div>
+        <button class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- 1. SECCIÓN HERO -->
+    <section id="inicio" class="hero-bg relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
+        <div class="hero-circles">
+            <div class="circle w-[500px] h-[500px] -top-20 -left-20"></div>
+            <div class="circle w-[400px] h-[400px] bottom-0 right-0"></div>
+        </div>
+        
+        <div class="text-center max-w-4xl z-10">
+            <h1 class="text-6xl md:text-8xl font-800 mb-6 leading-none drop-shadow-lg">
+                PARK<span class="accent-text">PILOT</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-100 mb-10 leading-relaxed font-medium drop-shadow-md">
+                Tu guía inteligente en parques de diversiones: descubre qué atracciones visitar, evita filas y aprovecha cada minuto al máximo.
+            </p>
+            <a href="#sobre" class="btn-primary px-10 py-4 rounded-full text-lg uppercase tracking-widest inline-block shadow-xl">
+                ¡Comenzar aventura!
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. SOBRE EL PRODUCTO -->
+    <section id="sobre" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-800 mb-4">La Inteligencia al Servicio de tu <span class="accent-text">Diversión</span></h2>
+            <div class="w-24 h-1 bg-yellow-400 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass p-10 rounded-3xl text-center reveal">
+                <div class="text-5xl mb-6 accent-text"><i class="fas fa-magic"></i></div>
+                <h3 class="text-2xl font-bold mb-4">Recomendaciones Personalizadas</h3>
+                <p class="text-gray-400">Algoritmos que analizan tus gustos y el perfil de tu grupo para sugerir las mejores atracciones.</p>
+            </div>
+
+            <div class="glass p-10 rounded-3xl text-center reveal">
+                <div class="text-5xl mb-6 accent-text"><i class="fas fa-clock"></i></div>
+                <h3 class="text-2xl font-bold mb-4">Tiempos y Horarios en Tiempo Real</h3>
+                <p class="text-gray-400">Sincronización instantánea con el estado del parque para que nunca llegues tarde a un show.</p>
+            </div>
+
+            <div class="glass p-10 rounded-3xl text-center reveal">
+                <div class="text-5xl mb-6 accent-text"><i class="fas fa-map-marked-alt"></i></div>
+                <h3 class="text-2xl font-bold mb-4">Guía Inteligente del Parque</h3>
+                <p class="text-gray-400">Un asistente digital que te orienta paso a paso, sugiriendo rutas óptimas según la afluencia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FUNCIONALIDADES -->
+    <section id="funcionalidades" class="py-24 bg-white/5">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-800 mb-16 text-center reveal">Módulos de <span class="accent-text">Potencia</span></h2>
+            
+            <div class="space-y-6">
+                <!-- Módulo 1 -->
+                <div class="flex items-center space-x-6 p-6 border-b border-white/10 reveal">
+                    <span class="text-4xl font-800 accent-text opacity-50">01</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Perfil del Usuario Inteligente</h4>
+                </div>
+                <!-- Módulo 2 -->
+                <div class="flex items-center space-x-6 p-6 border-b border-white/10 reveal">
+                    <span class="text-4xl font-800 accent-text opacity-50">02</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Recomendador de Atracciones</h4>
+                </div>
+                <!-- Módulo 3 -->
+                <div class="flex items-center space-x-6 p-6 border-b border-white/10 reveal">
+                    <span class="text-4xl font-800 accent-text opacity-50">03</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Optimización de Rutas en el Parque</h4>
+                </div>
+                <!-- Módulo 4 -->
+                <div class="flex items-center space-x-6 p-6 border-b border-white/10 reveal">
+                    <span class="text-4xl font-800 accent-text opacity-50">04</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Monitoreo de Tiempos de Espera</h4>
+                </div>
+                <!-- Módulo 5 -->
+                <div class="flex items-center space-x-6 p-6 border-b border-white/10 reveal">
+                    <span class="text-4xl font-800 accent-text opacity-50">05</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Sugerencias de Actividades Alternativas</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="bg-black/40 py-12 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+            <div>
+                <div class="text-2xl font-800 italic mb-2">PARK<span class="accent-text">PILOT</span></div>
+                <p class="text-gray-500 text-sm">© 2024 ParkPilot. Todos los derechos reservados.</p>
+            </div>
+
+            <div class="flex space-x-6 text-2xl">
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-linkedin"></i></a>
+            </div>
+
+            <div class="text-center md:text-right">
+                <p class="text-gray-400 mb-1">Contacto Directo:</p>
+                <a href="mailto:hola@parkpilot.com" class="font-bold hover:text-yellow-400 transition">hola@parkpilot.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interacción -->
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
