@@ -13,7 +13,7 @@ if (rawPort && (Number.isNaN(port) || port <= 0)) {
 }
 
 const basePath = process.env.BASE_PATH;
-const normalizedBasePath = basePath?.trim() ? basePath : "/";
+const normalizedBasePath = basePath?.trim() || "/";
 
 export default defineConfig({
   base: normalizedBasePath,
