@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+.vscode
+.venv
+.env
+.DS_Store
+.build
+dist
+.pnpm-store

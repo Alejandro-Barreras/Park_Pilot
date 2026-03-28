@@ -62,20 +62,24 @@ Pasos (local, macOS)
 Variables de entorno
 - Añadir en Project Settings → Environment Variables en Vercel según las necesite la app.
 
-Archivo sugerido vercel.json
-- Configura installCommand y build para usar artifacts/park-pilot como origen y dist como output.
-- Incluye rewrite para SPA (redirigir todas las rutas a index.html).
-
-Archivos añadidos
+Archivos creados / ubicaciones
 - vercel.json
+  <!-- Archivo creado en: /Users/AlejandroBarreras/Documents/iaunison/Park_Pilot/vercel.json -->
+  <!-- Este archivo ya contiene la configuración necesaria. -->
 - .vercelignore
+  <!-- Archivo creado en: /Users/AlejandroBarreras/Documents/iaunison/Park_Pilot/.vercelignore -->
+  <!-- Contiene exclusiones recomendadas. -->
+- scripts/prepare-assets.sh
+  <!-- Script creado en: /Users/AlejandroBarreras/Documents/iaunison/Park_Pilot/scripts/prepare-assets.sh -->
+  <!-- Ejecuta: sh scripts/prepare-assets.sh para copiar attached_assets → artifacts/park-pilot/public -->
 
 Comando útil en package.json (raíz)
 - "vercel:build": "pnpm --filter @workspace/park-pilot run build"
+  <!-- Para añadirlo: abrir /Users/AlejandroBarreras/Documents/iaunison/Park_Pilot/package.json y pegar el script dentro de "scripts". -->
 
 Notas
 - Si la build de tu paquete sale a otra carpeta distinta de `dist`, actualiza `distDir` en vercel.json.
-- Si necesitas copiar attached_assets a public, indícamelo y lo hago en artifacts/park-pilot/public.
+- Si necesitas copiar attached_assets a public automáticamente, ejecuta: sh scripts/prepare-assets.sh
 
 ## Puntos de interés en el repositorio
 - Frontend ParkPilot y artefacto Replit: [artifacts/park-pilot/.replit-artifact/artifact.toml](artifacts/park-pilot/.replit-artifact/artifact.toml)
