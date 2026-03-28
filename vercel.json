@@ -1,13 +1,9 @@
 {
   "version": 2,
-  "installCommand": "pnpm install",
-  "builds": [
-    {
-      "src": "artifacts/park-pilot/package.json",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "dist" }
-    }
-  ],
+  "framework": "vite",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/park-pilot run build",
+  "outputDirectory": "artifacts/park-pilot/dist/public",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
